@@ -59,3 +59,6 @@ p { margin: 0; }
 .reels > * { scroll-snap-align: start; }
 @media (min-width: 1200px) { .reels { grid-auto-columns: calc((100% - 3 * 1.1rem) / 4); } }
 @media (min-width: 900px) { .reels.tres { grid-auto-columns: calc((100% - 2 * 1.1rem) / 3); overflow: visible; } }
+
+/* Los campos de texto no se estiran */
+textarea { resize: none; }
