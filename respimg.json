@@ -1,0 +1,27 @@
+{
+ "/productos/adidas-jellyfish-caja.webp": {
+  "w": 678,
+  "sm": "/productos/adidas-jellyfish-caja-sm.webp",
+  "smw": 480
+ },
+ "/productos/adidas-jellyfish.webp": {
+  "w": 480,
+  "sm": "/productos/adidas-jellyfish-sm.webp",
+  "smw": 320
+ },
+ "/productos/new-balance-1000.webp": {
+  "w": 480,
+  "sm": "/productos/new-balance-1000-sm.webp",
+  "smw": 320
+ },
+ "/productos/nike-shox.webp": {
+  "w": 480,
+  "sm": "/productos/nike-shox-sm.webp",
+  "smw": 320
+ },
+ "/productos/osiris-d3.webp": {
+  "w": 480,
+  "sm": "/productos/osiris-d3-sm.webp",
+  "smw": 320
+ }
+}
