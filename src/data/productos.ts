@@ -1,10 +1,12 @@
 // Catálogo con los modelos que CULTO publicó en Instagram como "Disponibles en Culto".
 // Fotos y textos: sus propias publicaciones (dic 2026). Falta que confirmen precios y tallas.
 // Para agregar un producto, copia un bloque, pon la foto en /public/productos/ y cambia los datos.
+import { panelApi, leerPanel } from './panel';
+
 export type Producto = {
   slug: string;
   nombre: string;
-  marca: 'Nike' | 'Adidas' | 'New Balance' | 'Osiris' | 'Otras';
+  marca: string; // en el panel, la categoría es la marca
   precio?: string; // ej. '$450.000'. Vacío = "Precio por chat"
   tallas?: string[]; // vacío = el cliente escribe su talla
   estado: 'disponible' | 'agotado';
@@ -17,7 +19,7 @@ export type Producto = {
   ig: string; // publicación original
 };
 
-export const productos: Producto[] = [
+const productosLocales: Producto[] = [
   {
     slug: 'adidas-jellyfish', nombre: 'Adidas Jellyfish', marca: 'Adidas', estado: 'disponible', destacado: true, acento: '#2EC4E6',
     frase: 'Diseño que habla por sí solo.',
@@ -55,4 +57,21 @@ export const productos: Producto[] = [
   },
 ];
 
-export const marcas = ['Nike', 'Adidas', 'New Balance', 'Osiris', 'Otras'] as const;
+const marcasLocales = ['Nike', 'Adidas', 'New Balance', 'Osiris', 'Otras'];
+const acentos: Record<string, string> = { Nike: '#E94BA0', Adidas: '#2EC4E6', 'New Balance': '#F5C518', Osiris: '#E63B2E' };
+const paleta = ['#2EC4E6', '#E94BA0', '#F5C518', '#E63B2E', '#7CDA4E', '#9B7BFF'];
+
+// Con el panel de Webkom, CULTO maneja sus productos sin tocar código (cada categoría del panel es una marca).
+const panel = panelApi ? await leerPanel() : null;
+export const marcas: string[] = panel ? panel.categorias.map((c) => c.nombre) : marcasLocales;
+export const productos: Producto[] = panel
+  ? panel.productos.map((p) => {
+      const marca = panel.categorias.find((c) => c.slug === p.cat)?.nombre ?? 'Otras';
+      return {
+        slug: p.slug, nombre: p.nombre, marca, precio: p.precio ?? undefined, tallas: p.variantes ?? undefined,
+        estado: p.agotado ? 'agotado' : 'disponible', destacado: p.nuevo,
+        acento: acentos[marca] ?? paleta[Math.max(0, marcas.indexOf(marca)) % paleta.length],
+        frase: p.frase ?? '', descripcion: p.detalle, foto: p.fotos[0].src, fotoAlt: p.fotos[0].alt, ig: p.ig ?? '',
+      };
+    })
+  : productosLocales;

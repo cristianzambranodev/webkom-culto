@@ -20,7 +20,7 @@ const ld = {
     ...(p.precio ? { price: p.precio.replace(/[^0-9]/g, '') } : {}) },
 };
 ---
-<Base title={`${p.nombre} | CULTO® Sneakers`} description={`${p.nombre} disponibles en CULTO. ${p.frase} Envíos a toda Colombia y pedidos por chat.`} jsonld={ld} image={p.foto}>
+<Base title={`${p.nombre} | CULTO® Sneakers`} description={`${p.nombre} disponibles en CULTO.${p.frase ? ` ${p.frase}` : ''} Envíos a toda Colombia y pedidos por chat.`} jsonld={ld} image={p.foto}>
   <section class="wrap prod" style={`--c:${p.acento}`}>
     <nav class="crumbs" aria-label="Ruta"><a href="/catalogo/">Catálogo</a> / <span>{p.nombre}</span></nav>
     <div class="layout">
@@ -30,7 +30,7 @@ const ld = {
       <div class="info">
         <p class="brand">{p.marca}</p>
         <h1>{p.nombre}</h1>
-        <p class="frase">{p.frase}</p>
+        {p.frase && <p class="frase">{p.frase}</p>}
         <p class="price">{p.precio ?? 'Precio por chat'}</p>
         <p class="desc">{p.descripcion}</p>
         <form class="order" data-product={p.nombre} data-wa={site.whatsapp} data-fallback={site.contactFallback.href} data-fallback-label={site.contactFallback.label}>
@@ -50,7 +50,7 @@ const ld = {
         <ul class="perks">
           <li><Icon name="truck" /> Envíos a toda Colombia</li>
           <li><Icon name="message-circle" /> Te confirmamos talla y disponibilidad por chat</li>
-          <li><Icon name="instagram" /> <a href={p.ig} target="_blank" rel="noopener">Míralos en nuestro Instagram</a></li>
+          <li><Icon name="instagram" /> <a href={p.ig || site.instagram} target="_blank" rel="noopener">Míralos en nuestro Instagram</a></li>
         </ul>
       </div>
     </div>

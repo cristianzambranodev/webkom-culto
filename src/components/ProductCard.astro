@@ -14,7 +14,7 @@ const { p, eager = false, grande = false } = Astro.props;
     </div>
     <div class="body">
       <h3>{p.nombre}</h3>
-      <p class="frase">{p.frase}</p>
+      {p.frase && <p class="frase">{p.frase}</p>}
       <p class="row"><span class="price">{p.precio ?? 'Precio por chat'}</span><span class="go" aria-hidden="true"><Icon name="arrow-up-right" /></span></p>
     </div>
   </a>
