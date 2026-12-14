@@ -39,7 +39,7 @@ const destacadas = [
         <div><p class="eyebrow">En nuestro canal</p><h2>Lo último en reels</h2></div>
         <a class="link-more" href={site.instagram} target="_blank" rel="noopener">Ver todos en Instagram <Icon name="arrow-up-right" /></a>
       </div>
-      <div class="reels">{news.slice(1).map((n, i) => <ReelCard n={n} i={i + 1} />)}</div>
+      <div class="reels tres">{news.slice(1).map((n, i) => <ReelCard n={n} i={i + 1} />)}</div>
     </div>
   </section>
 
@@ -70,7 +70,7 @@ const destacadas = [
   .c-hero { position: relative; overflow: hidden; padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(3.5rem, 8vw, 6rem); background: radial-gradient(50% 80% at 80% 40%, rgba(233,75,160,.35), transparent 65%), radial-gradient(45% 70% at 0% 100%, rgba(123,47,247,.3), transparent 65%); }
   .c-hero::before { content: 'CULTO'; position: absolute; left: -1rem; bottom: -3rem; font-family: var(--display); font-style: italic; font-size: clamp(8rem, 30vw, 24rem); line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.06); pointer-events: none; }
   .c-in { position: relative; display: grid; grid-template-columns: 1.2fr minmax(260px, 340px); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-  .c-txt h1 { font-size: clamp(3.6rem, 11vw, 8rem); font-style: italic; line-height: .86; margin: 1.2rem 0 1.3rem; }
+  .c-txt h1 { font-size: clamp(3.6rem, 11vw, 8rem); font-style: italic; line-height: .9; margin: 1.8rem 0 1.3rem; padding-top: .1em; }
   .c-txt em { color: var(--pink); }
   .c-txt .lead { margin-bottom: 1.8rem; }
   .c-reel { transform: rotate(2deg); }

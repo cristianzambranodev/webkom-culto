@@ -58,3 +58,4 @@ p { margin: 0; }
 .reels { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(290px, 82vw, 340px); gap: 1.1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; align-items: start; }
 .reels > * { scroll-snap-align: start; }
 @media (min-width: 1200px) { .reels { grid-auto-columns: calc((100% - 3 * 1.1rem) / 4); } }
+@media (min-width: 900px) { .reels.tres { grid-auto-columns: calc((100% - 2 * 1.1rem) / 3); overflow: visible; } }
