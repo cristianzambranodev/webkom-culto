@@ -16,12 +16,14 @@ const destacadas = [
 ---
 <Base title="Comunidad | CULTO® Sneakers" description="CULTO es más que una tienda: rankings de sneakers de famosos, CULTO NEWS y una comunidad que vive la cultura sneaker en Colombia." image="/productos/estudio-culto.webp">
   <section class="c-hero">
-    <img class="bg" src="/productos/estudio-culto.webp" alt="" width="480" height="826" />
     <div class="wrap c-in">
-      <p class="eyebrow">Comunidad · {site.city}</p>
-      <h1>Más que<br /><em>una tienda</em></h1>
-      <p class="lead">Sneakers, música y calle. Desde nuestro estudio hacemos rankings, noticias y listas para los que viven el tenis como algo más que ropa.</p>
-      <a class="btn btn-primary" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Seguir a @culto.sneakers</a>
+      <div class="c-txt">
+        <p class="eyebrow">Comunidad · {site.city}</p>
+        <h1>Más que<br /><em>una tienda</em></h1>
+        <p class="lead">Sneakers, música y calle. Desde nuestro estudio hacemos rankings, noticias y listas para los que viven el tenis como algo más que ropa.</p>
+        <a class="btn btn-primary" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Seguir a @culto.sneakers</a>
+      </div>
+      <div class="c-reel"><ReelCard n={news[0]} i={0} grande /></div>
     </div>
   </section>
 
@@ -37,7 +39,7 @@ const destacadas = [
         <div><p class="eyebrow">En nuestro canal</p><h2>Lo último en reels</h2></div>
         <a class="link-more" href={site.instagram} target="_blank" rel="noopener">Ver todos en Instagram <Icon name="arrow-up-right" /></a>
       </div>
-      <div class="reels">{news.map((n, i) => <ReelCard n={n} i={i} />)}</div>
+      <div class="reels">{news.slice(1).map((n, i) => <ReelCard n={n} i={i + 1} />)}</div>
     </div>
   </section>
 
@@ -65,20 +67,14 @@ const destacadas = [
   </section>
 </Base>
 <style>
-  .c-hero { position: relative; overflow: hidden; min-height: min(78vh, 720px); display: grid; align-items: end; padding: 6rem 0 clamp(3rem, 7vw, 5rem); isolation: isolate; }
-  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; z-index: -2; }
-  .c-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(14,14,16,.95) 0%, rgba(14,14,16,.6) 55%, rgba(14,14,16,.2) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 45%); }
-  .c-in h1 { font-size: clamp(3.6rem, 12vw, 8.5rem); font-style: italic; line-height: .86; margin: 1.3rem 0 1.2rem; }
-  .c-in em { color: var(--pink); }
-  .c-in .lead { color: rgba(255,255,255,.82); margin-bottom: 1.8rem; }
-  @media (min-width: 761px) {
-    .bg { left: auto; width: 48%; object-position: 50% 30%; }
-    .c-hero::after { background: linear-gradient(90deg, var(--bg) 54%, rgba(14,14,16,.8) 62%, rgba(14,14,16,.3) 80%, rgba(14,14,16,.05) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 35%); }
-  }
-  @media (max-width: 760px) {
-    .c-hero { min-height: 88vh; }
-    .c-hero::after { background: linear-gradient(0deg, var(--bg) 8%, rgba(14,14,16,.75) 50%, rgba(14,14,16,.15) 100%); }
-  }
+  .c-hero { position: relative; overflow: hidden; padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(3.5rem, 8vw, 6rem); background: radial-gradient(50% 80% at 80% 40%, rgba(233,75,160,.35), transparent 65%), radial-gradient(45% 70% at 0% 100%, rgba(123,47,247,.3), transparent 65%); }
+  .c-hero::before { content: 'CULTO'; position: absolute; left: -1rem; bottom: -3rem; font-family: var(--display); font-style: italic; font-size: clamp(8rem, 30vw, 24rem); line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.06); pointer-events: none; }
+  .c-in { position: relative; display: grid; grid-template-columns: 1.2fr minmax(260px, 340px); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .c-txt h1 { font-size: clamp(3.6rem, 11vw, 8rem); font-style: italic; line-height: .86; margin: 1.2rem 0 1.3rem; }
+  .c-txt em { color: var(--pink); }
+  .c-txt .lead { margin-bottom: 1.8rem; }
+  .c-reel { transform: rotate(2deg); }
+  @media (max-width: 760px) { .c-in { grid-template-columns: 1fr; } .c-reel { width: min(100%, 320px); justify-self: center; transform: none; } }
 
   .formatos { border-block: 1px solid var(--line); background: var(--bg-2); }
   .formatos ul { list-style: none; margin-inline: auto; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
