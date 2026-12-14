@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { news } from '../data/news';
+import { site } from '../site.config';
+---
+<Base title="Comunidad | CULTO® Sneakers" description="CULTO es más que una tienda: rankings de sneakers de famosos, CULTO NEWS, eventos y una comunidad que vive la cultura sneaker en Colombia." image="/productos/estudio-culto.webp">
+  <section class="page-hero">
+    <div class="wrap hero-two">
+      <div>
+        <p class="eyebrow">Comunidad</p>
+        <h1>Más que una tienda</h1>
+        <p class="lead">Sneakers, música y calle. Desde nuestro estudio en Bogotá hacemos rankings, noticias y listas para los que viven el tenis como algo más que ropa.</p>
+        <a class="btn btn-ghost" style="margin-top:1.6rem" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Seguir a @culto.sneakers</a>
+      </div>
+      <figure class="studio">
+        <img src="/productos/estudio-culto.webp" alt="Presentador de CULTO en el estudio con luz neón rosa y morada" width="480" height="826" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">En nuestro canal</p><h2>Rankings y CULTO NEWS</h2></div></div>
+      <div class="reels">
+        {news.map((n) => (
+          <a class="reel" href={n.url} target="_blank" rel="noopener">
+            <span class="thumb"><img src={n.foto} alt="" width="239" height="323" loading="lazy" /></span>
+            <span class="body"><span class="k">{n.kicker}</span><span class="t">{n.titulo}</span><span class="go"><Icon name="play" /> Ver el reel</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap cards2">
+      <article class="box">
+        <Icon name="star" />
+        <h2>Lo que dicen los clientes</h2>
+        <p>Las fotos y reseñas de quienes ya compraron están en nuestras historias destacadas de Instagram.</p>
+        {site.preview && <p><span class="ph">Provisional</span> Aquí van 3 reseñas reales de CULTO, con permiso de cada cliente.</p>}
+        <a class="link-more" href={site.instagram} target="_blank" rel="noopener">Ver Clientes y Reviews <Icon name="arrow-up-right" /></a>
+      </article>
+      <article class="box">
+        <Icon name="calendar-days" />
+        <h2>Eventos</h2>
+        <p>Encuentros, lanzamientos y planes de la comunidad. Los anunciamos primero en Instagram.</p>
+        {site.preview && <p><span class="ph">Provisional</span> Aquí va el próximo evento con fecha y lugar.</p>}
+        <a class="link-more" href={site.instagram} target="_blank" rel="noopener">Ver Eventos <Icon name="arrow-up-right" /></a>
+      </article>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero-two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: center; }
+  .studio { margin: 0; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5; max-width: 360px; justify-self: end; transform: rotate(2deg); border: 1px solid var(--line); }
+  .studio img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  @media (max-width: 760px) { .hero-two { grid-template-columns: 1fr; } .studio { justify-self: start; max-width: 260px; } }
+
+  .reels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  @media (max-width: 960px) { .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .reel { text-decoration: none; display: grid; gap: .6rem; align-content: start; }
+  .thumb { display: block; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--bg-3); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .reel:hover img { transform: scale(1.05); }
+  .body { display: grid; gap: .35rem; }
+  .k { font: 700 .66rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); }
+  .t { font-family: var(--display); font-size: 1.2rem; line-height: 1.05; text-transform: uppercase; font-style: italic; }
+  .go { display: inline-flex; gap: .35rem; align-items: center; font-size: .8rem; font-weight: 600; color: var(--muted); }
+  .go :global(.icon) { width: 14px; height: 14px; }
+
+  .alt { background: var(--bg-2); border-block: 1px solid var(--line); }
+  .cards2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  @media (max-width: 760px) { .cards2 { grid-template-columns: 1fr; } }
+  .box { padding: 1.8rem; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); display: grid; gap: .9rem; align-content: start; }
+  .box > :global(.icon) { width: 30px; height: 30px; color: var(--pink); }
+  .box h2 { font-size: clamp(2rem, 4vw, 2.8rem); font-style: italic; }
+  .box p { color: var(--muted); }
+  .link-more { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; text-decoration: none; justify-self: start; border-bottom: 2px solid var(--pink); padding-bottom: .2rem; }
+  .link-more :global(.icon) { width: 1.05rem; height: 1.05rem; }
+</style>

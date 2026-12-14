@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { productos, marcas } from '../../data/productos';
+import { site } from '../../site.config';
+const presentes = marcas.filter((m) => productos.some((p) => p.marca === m));
+---
+<Base title="Catálogo de sneakers | CULTO®" description="Catálogo de sneakers exclusivos de CULTO: Nike, Adidas, New Balance y más. Envíos a toda Colombia y pedidos por chat.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Catálogo</p>
+      <h1>Elige tu par</h1>
+      <p class="lead">Escoge el modelo, dinos tu talla y te confirmamos disponibilidad por chat.</p>
+      {site.preview && <p class="lead" style="margin-top:.8rem"><span class="ph">Provisional</span> Modelos tomados de las publicaciones de CULTO. Falta su catálogo completo con fotos, tallas y precios.</p>}
+    </div>
+  </section>
+  <section class="section" style="padding-top:2.5rem">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filtrar por marca">
+        <button type="button" class="chip" aria-pressed="true" data-filter="todas">Todas</button>
+        {presentes.map((m) => <button type="button" class="chip" aria-pressed="false" data-filter={m}>{m}</button>)}
+      </div>
+      <p class="count" aria-live="polite"><span data-count>{productos.length}</span> modelos</p>
+      <div class="grid-cards" id="grid">{productos.map((p) => <ProductCard p={p} />)}</div>
+    </div>
+  </section>
+</Base>
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  const cards = document.querySelectorAll<HTMLElement>('#grid .card');
+  const count = document.querySelector('[data-count]');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    const f = chip.dataset.filter;
+    let n = 0;
+    cards.forEach((card) => { const show = f === 'todas' || card.dataset.marca === f; card.hidden = !show; if (show) n++; });
+    if (count) count.textContent = String(n);
+  }));
+</script>
+<style>
+  .filters { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .chip { font: 600 .95rem var(--body); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .6rem 1.1rem; cursor: pointer; transition: all .2s; }
+  .chip:hover { color: var(--fg); border-color: var(--fg); }
+  .chip[aria-pressed='true'] { background: var(--fg); color: #000; border-color: var(--fg); }
+  .count { color: var(--muted); font-size: .9rem; margin: 1.2rem 0 1.5rem; }
+</style>

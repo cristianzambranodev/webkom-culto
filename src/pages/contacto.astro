@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { waHref, contactChannel } from '../lib/contact';
+import { site } from '../site.config';
+---
+<Base title="Contacto | CULTO®" description="Escríbenos para pedir tus sneakers o encargar un modelo especial. Envíos a toda Colombia desde Bogotá.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Contacto</p>
+      <h1>Hablemos de tenis</h1>
+      <p class="lead">¿Buscas un modelo especial? Déjanos tus datos y te escribimos.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:3rem">
+    <div class="wrap grid">
+      <form class="form" data-wa-form data-intro="Hola CULTO, estoy buscando un modelo." data-wa={site.whatsapp} data-fallback={site.contactFallback.href} data-fallback-label={site.contactFallback.label}>
+        <label>Nombre<input name="nombre" data-label="Nombre" required autocomplete="name" /></label>
+        <label>Ciudad<input name="ciudad" data-label="Ciudad" required autocomplete="address-level2" /></label>
+        <div class="row">
+          <label>Modelo que buscas<input name="modelo" data-label="Modelo" required placeholder="Ej. Nike Shox TL" /></label>
+          <label>Talla<input name="talla" data-label="Talla" required placeholder="Ej. 41" /></label>
+        </div>
+        <label>Comentario (opcional)<textarea name="comentario" data-label="Comentario" rows="3"></textarea></label>
+        <button class="btn btn-primary" type="submit"><Icon name={site.whatsapp ? 'whatsapp' : 'instagram'} /> Enviar por {contactChannel}</button>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+      </form>
+      <aside class="side">
+        <a class="big" href={waHref('Hola CULTO, quiero hacer un pedido')} target="_blank" rel="noopener">
+          <Icon name={site.whatsapp ? 'whatsapp' : 'instagram'} />
+          <span><strong>Escríbenos por {contactChannel}</strong><small>Respuesta directa del equipo CULTO</small></span>
+        </a>
+        <a class="big" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" /><span><strong>@culto.sneakers</strong><small>Drops, rankings y eventos</small></span></a>
+        <a class="big" href={site.threads} target="_blank" rel="noopener"><Icon name="threads" /><span><strong>Threads</strong><small>@culto.sneakers</small></span></a>
+        <p class="where">Bogotá · Envíos a toda Colombia</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+<script>
+  import { initContactForms } from '../scripts/contact-form';
+  initContactForms();
+</script>
+<style>
+  .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .form { display: grid; gap: 1.1rem; padding: clamp(1.25rem, 3vw, 2rem); border-radius: 20px; background: var(--bg-2); border: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; }
+  label { display: grid; gap: .45rem; font-weight: 600; font-size: .95rem; }
+  input, textarea { font: inherit; font-weight: 400; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: .85rem 1rem; }
+  input:focus, textarea:focus { outline: none; border-color: var(--pink); }
+  .form .btn { justify-content: center; }
+  .status { color: var(--cyan); font-size: .9rem; min-height: 1em; }
+  .side { display: grid; gap: .9rem; align-content: start; }
+  .big { display: flex; gap: 1rem; align-items: center; padding: 1.2rem 1.3rem; border-radius: var(--radius); border: 1px solid var(--line); text-decoration: none; transition: border-color .2s, transform .2s; }
+  .big:hover { border-color: var(--pink); transform: translateX(4px); }
+  .big :global(svg) { width: 28px; height: 28px; flex: none; }
+  .big span { display: grid; }
+  .big small { color: var(--muted); }
+  .where { color: var(--muted); margin-top: .5rem; }
+  @media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
+</style>

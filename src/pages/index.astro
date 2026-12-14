@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import { productos } from '../data/productos';
+import { news } from '../data/news';
+import { waHref, contactChannel } from '../lib/contact';
+import { site } from '../site.config';
+const destacados = productos.filter((p) => p.destacado).slice(0, 4);
+const ticker = ['Envíos a toda Colombia', 'Más que una tienda, somos comunidad', 'Los sneakers no son moda', 'Son creencia'];
+---
+<Base title="CULTO® | Sneakers exclusivos en Bogotá con envío a toda Colombia" description="Los sneakers no son moda, son creencia. Adidas Jellyfish, Nike Shox, New Balance 1000 y Osiris D3 con envío a toda Colombia. Pide por chat y te confirmamos talla." image="/productos/adidas-jellyfish-caja.webp">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="copy">
+        <p class="eyebrow"><Icon name="map-pin" /> Bogotá · Envíos a toda Colombia</p>
+        <h1>Los sneakers no son moda. <em>Son creencia.</em></h1>
+        <p class="lead">Pares que no ves en cualquier vitrina, rankings de la cultura sneaker y una comunidad que vive el tenis como algo más que ropa.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/catalogo/">Ver catálogo <Icon name="arrow" /></a>
+          <a class="btn btn-ghost" href={waHref('Hola CULTO, quiero ver el catálogo completo')} target="_blank" rel="noopener"><Icon name={site.whatsapp ? 'whatsapp' : 'instagram'} /> Pedir por {contactChannel}</a>
+        </div>
+      </div>
+      <div class="shots" aria-label="Pares disponibles en CULTO">
+        <figure class="shot main">
+          <img src="/productos/adidas-jellyfish-caja.webp" alt="Adidas Jellyfish sobre su caja de CULTO" width="678" height="846" fetchpriority="high" />
+          <figcaption><span>Disponible</span> Adidas Jellyfish</figcaption>
+        </figure>
+        <figure class="shot side">
+          <img src="/productos/nike-shox.webp" alt="Nike Shox negros" width="480" height="600" loading="lazy" />
+          <figcaption><span>Disponible</span> Nike Shox</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      {[...ticker, ...ticker, ...ticker].map((t) => <span>{t}<Logo size="1.05rem" /></span>)}
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">Últimos drops</p><h2>Disponibles en CULTO</h2></div>
+        <a class="link-more" href="/catalogo/">Todo el catálogo <Icon name="arrow" /></a>
+      </div>
+      <div class="drops">{destacados.map((p, i) => <ProductCard p={p} eager={i < 2} />)}</div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <p class="eyebrow">Así compras</p>
+      <ol class="steps">
+        <li><span class="n">01</span><Icon name="search" /><h3>Elige el par</h3><p>Mira el catálogo o escríbenos la referencia que buscas.</p></li>
+        <li><span class="n">02</span><Icon name="message-circle" /><h3>Dinos tu talla</h3><p>Te confirmamos disponibilidad y precio por chat.</p></li>
+        <li><span class="n">03</span><Icon name="truck" /><h3>Te llega a casa</h3><p>Enviamos a toda Colombia desde Bogotá.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section news">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">En nuestro canal</p><h2>Cultura sneaker, sin filtro</h2></div>
+        <a class="link-more" href="/comunidad/">Comunidad <Icon name="arrow" /></a>
+      </div>
+      <div class="reels">
+        {news.map((n) => (
+          <a class="reel" href={n.url} target="_blank" rel="noopener">
+            <span class="thumb"><img src={n.foto} alt="" width="239" height="323" loading="lazy" /></span>
+            <span class="k">{n.kicker}</span><span class="t">{n.titulo}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-in">
+      <h2>¿Buscas un modelo que no está aquí?</h2>
+      <p class="lead">Escríbenos con la referencia y tu talla, y te contamos si lo conseguimos.</p>
+      <a class="btn btn-primary" href={waHref('Hola CULTO, estoy buscando este modelo: ')} target="_blank" rel="noopener"><Icon name={site.whatsapp ? 'whatsapp' : 'instagram'} /> Pedir un modelo</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background:
+      radial-gradient(55% 70% at 85% 30%, rgba(233,75,160,.22), transparent 65%),
+      radial-gradient(45% 60% at 100% 90%, rgba(123,47,247,.25), transparent 65%); }
+  .hero-in { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(2.5rem, 7vw, 5.5rem) 0; }
+  .eyebrow :global(.icon) { width: 1rem; height: 1rem; display: inline-block; vertical-align: -2px; margin-right: .3rem; color: var(--pink); }
+  h1 { font-size: clamp(3rem, 7.4vw, 6.4rem); font-style: italic; margin: 1rem 0 1.3rem; }
+  h1 em { display: block; font-style: italic; color: var(--pink); }
+  .actions { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.9rem; }
+
+  .shots { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .62fr); align-items: end; gap: 0; }
+  .shot { margin: 0; position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -25px rgba(0,0,0,.8); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .main { aspect-ratio: 4 / 5; transform: rotate(-2deg); z-index: 1; border: 1px solid rgba(255,255,255,.15); }
+  .side { aspect-ratio: 4 / 5; transform: translate(-18%, 8%) rotate(4deg); z-index: 2; border: 4px solid var(--bg); }
+  figcaption { position: absolute; left: .6rem; bottom: .6rem; display: flex; gap: .45rem; align-items: center; background: rgba(11,11,12,.82); backdrop-filter: blur(6px); padding: .4rem .6rem; border-radius: 6px; font: 600 .78rem/1 var(--body); }
+  figcaption span { color: #0b0b0c; background: var(--cyan); padding: .25rem .4rem; border-radius: 3px; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; }
+  .side figcaption span { background: var(--pink); }
+  @media (max-width: 860px) {
+    .hero-in { grid-template-columns: 1fr; padding-top: 2rem; }
+    .shots { grid-template-columns: minmax(0, 1fr) minmax(0, .75fr); margin-inline: auto; width: min(100%, 520px); }
+  }
+
+  .ticker { background: var(--fg); color: #0b0b0c; overflow: hidden; padding: .8rem 0; }
+  .track { display: flex; width: max-content; animation: scroll 45s linear infinite; }
+  .track > span { display: inline-flex; gap: 1.6rem; align-items: center; padding-right: 1.6rem; font-family: var(--display); text-transform: uppercase; font-style: italic; font-size: 1.35rem; white-space: nowrap; }
+  .track :global(.logo) { color: #0b0b0c; }
+  @keyframes scroll { to { transform: translateX(-33.333%); } }
+
+  .link-more { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--pink); padding-bottom: .2rem; }
+  .link-more :global(.icon) { width: 1.1rem; height: 1.1rem; transition: transform .2s; }
+  .link-more:hover :global(.icon) { transform: translateX(3px); }
+  .drops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
+  @media (max-width: 960px) { .drops { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; } }
+
+  .how { border-block: 1px solid var(--line); background: var(--bg-2); padding: clamp(2.5rem, 6vw, 4rem) 0; }
+  .steps { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .steps li { background: var(--bg-2); padding: 1.6rem 1.4rem; position: relative; }
+  .steps .n { position: absolute; right: 1.2rem; top: 1rem; font-family: var(--display); font-style: italic; font-size: 2.4rem; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.25); }
+  .steps :global(.icon) { width: 28px; height: 28px; color: var(--cyan); margin-bottom: 1rem; }
+  .steps h3 { font-size: 1.6rem; font-style: italic; margin-bottom: .4rem; }
+  .steps p { color: var(--muted); font-size: .98rem; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+
+  .reels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  @media (max-width: 960px) { .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .reel { text-decoration: none; display: grid; gap: .45rem; align-content: start; }
+  .thumb { display: block; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--bg-3); margin-bottom: .35rem; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .reel:hover img { transform: scale(1.05); }
+  .k { font: 700 .66rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); }
+  .t { font-family: var(--display); font-size: 1.2rem; line-height: 1.05; text-transform: uppercase; font-style: italic; }
+
+  .cta-band { padding: clamp(3.5rem, 9vw, 6rem) 0; border-top: 1px solid var(--line); background: radial-gradient(50% 90% at 50% 110%, rgba(233,75,160,.3), transparent 70%); }
+  .cta-in { text-align: center; display: grid; justify-items: center; }
+  .cta-band h2 { font-size: clamp(2.3rem, 6vw, 4.4rem); font-style: italic; max-width: 16ch; }
+  .cta-band .lead { margin: 1rem auto 1.8rem; }
+</style>
