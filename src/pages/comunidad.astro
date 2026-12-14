@@ -1,82 +1,108 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import ReelCard from '../components/ReelCard.astro';
 import { news } from '../data/news';
 import { site } from '../site.config';
+const formatos = [
+  { i: 'trophy', t: 'Rankings', d: 'Calificamos los sneakers de los famosos, par por par.', c: 'var(--yellow)' },
+  { i: 'list-ordered', t: 'Top 5', d: 'Listas de los modelos que no pasan de moda.', c: 'var(--cyan)' },
+  { i: 'newspaper', t: 'CULTO NEWS', d: 'Colaboraciones y lanzamientos que mueven la escena.', c: 'var(--pink)' },
+];
+const destacadas = [
+  { i: 'star', t: 'Clientes y reviews', d: 'Fotos de quienes ya compraron, en nuestras historias destacadas.' },
+  { i: 'calendar-days', t: 'Eventos', d: 'Encuentros y lanzamientos. Los anunciamos primero en Instagram.' },
+];
 ---
-<Base title="Comunidad | CULTO® Sneakers" description="CULTO es más que una tienda: rankings de sneakers de famosos, CULTO NEWS, eventos y una comunidad que vive la cultura sneaker en Colombia." image="/productos/estudio-culto.webp">
-  <section class="page-hero">
-    <div class="wrap hero-two">
-      <div>
-        <p class="eyebrow">Comunidad</p>
-        <h1>Más que una tienda</h1>
-        <p class="lead">Sneakers, música y calle. Desde nuestro estudio en Bogotá hacemos rankings, noticias y listas para los que viven el tenis como algo más que ropa.</p>
-        <a class="btn btn-ghost" style="margin-top:1.6rem" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Seguir a @culto.sneakers</a>
-      </div>
-      <figure class="studio">
-        <img src="/productos/estudio-culto.webp" alt="Presentador de CULTO en el estudio con luz neón rosa y morada" width="480" height="826" />
-      </figure>
+<Base title="Comunidad | CULTO® Sneakers" description="CULTO es más que una tienda: rankings de sneakers de famosos, CULTO NEWS y una comunidad que vive la cultura sneaker en Colombia." image="/productos/estudio-culto.webp">
+  <section class="c-hero">
+    <img class="bg" src="/productos/estudio-culto.webp" alt="" width="480" height="826" />
+    <div class="wrap c-in">
+      <p class="eyebrow">Comunidad · {site.city}</p>
+      <h1>Más que<br /><em>una tienda</em></h1>
+      <p class="lead">Sneakers, música y calle. Desde nuestro estudio hacemos rankings, noticias y listas para los que viven el tenis como algo más que ropa.</p>
+      <a class="btn btn-primary" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Seguir a @culto.sneakers</a>
     </div>
+  </section>
+
+  <section class="formatos">
+    <ul class="wrap">
+      {formatos.map((f) => <li style={`--c:${f.c}`}><span class="ic"><Icon name={f.i} /></span><h2>{f.t}</h2><p>{f.d}</p></li>)}
+    </ul>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">En nuestro canal</p><h2>Rankings y CULTO NEWS</h2></div></div>
-      <div class="reels">
-        {news.map((n) => (
-          <a class="reel" href={n.url} target="_blank" rel="noopener">
-            <span class="thumb"><img src={n.foto} alt="" width="239" height="323" loading="lazy" /></span>
-            <span class="body"><span class="k">{n.kicker}</span><span class="t">{n.titulo}</span><span class="go"><Icon name="play" /> Ver el reel</span></span>
-          </a>
-        ))}
+      <div class="section-head">
+        <div><p class="eyebrow">En nuestro canal</p><h2>Lo último en reels</h2></div>
+        <a class="link-more" href={site.instagram} target="_blank" rel="noopener">Ver todos en Instagram <Icon name="arrow-up-right" /></a>
       </div>
+      <div class="reels">{news.map((n, i) => <ReelCard n={n} i={i} />)}</div>
     </div>
   </section>
 
-  <section class="section alt">
-    <div class="wrap cards2">
-      <article class="box">
-        <Icon name="star" />
-        <h2>Lo que dicen los clientes</h2>
-        <p>Las fotos y reseñas de quienes ya compraron están en nuestras historias destacadas de Instagram.</p>
-        {site.preview && <p><span class="ph">Provisional</span> Aquí van 3 reseñas reales de CULTO, con permiso de cada cliente.</p>}
-        <a class="link-more" href={site.instagram} target="_blank" rel="noopener">Ver Clientes y Reviews <Icon name="arrow-up-right" /></a>
-      </article>
-      <article class="box">
-        <Icon name="calendar-days" />
-        <h2>Eventos</h2>
-        <p>Encuentros, lanzamientos y planes de la comunidad. Los anunciamos primero en Instagram.</p>
-        {site.preview && <p><span class="ph">Provisional</span> Aquí va el próximo evento con fecha y lugar.</p>}
-        <a class="link-more" href={site.instagram} target="_blank" rel="noopener">Ver Eventos <Icon name="arrow-up-right" /></a>
-      </article>
+  <section class="ig-band">
+    <div class="wrap band-in">
+      <div class="handle">
+        <p class="eyebrow">Síguenos</p>
+        <a href={site.instagram} target="_blank" rel="noopener">@culto<br />.sneakers</a>
+      </div>
+      <div class="tiles">
+        {destacadas.map((d) => (
+          <a class="tile" href={site.instagram} target="_blank" rel="noopener">
+            <span class="ic"><Icon name={d.i} /></span>
+            <span><strong>{d.t}</strong><small>{d.d}</small></span>
+            <Icon name="arrow-up-right" />
+          </a>
+        ))}
+        <a class="tile" href={site.threads} target="_blank" rel="noopener">
+          <span class="ic"><Icon name="threads" /></span>
+          <span><strong>Threads</strong><small>Opiniones y conversación sneaker.</small></span>
+          <Icon name="arrow-up-right" />
+        </a>
+      </div>
     </div>
   </section>
 </Base>
 <style>
-  .hero-two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: center; }
-  .studio { margin: 0; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5; max-width: 360px; justify-self: end; transform: rotate(2deg); border: 1px solid var(--line); }
-  .studio img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  @media (max-width: 760px) { .hero-two { grid-template-columns: 1fr; } .studio { justify-self: start; max-width: 260px; } }
+  .c-hero { position: relative; overflow: hidden; min-height: min(78vh, 720px); display: grid; align-items: end; padding: 6rem 0 clamp(3rem, 7vw, 5rem); isolation: isolate; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; z-index: -2; }
+  .c-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(14,14,16,.95) 0%, rgba(14,14,16,.6) 55%, rgba(14,14,16,.2) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 45%); }
+  .c-in h1 { font-size: clamp(3.6rem, 12vw, 8.5rem); font-style: italic; line-height: .86; margin: 1.3rem 0 1.2rem; }
+  .c-in em { color: var(--pink); }
+  .c-in .lead { color: rgba(255,255,255,.82); margin-bottom: 1.8rem; }
+  @media (min-width: 761px) {
+    .bg { left: auto; width: 48%; object-position: 50% 30%; }
+    .c-hero::after { background: linear-gradient(90deg, var(--bg) 54%, rgba(14,14,16,.8) 62%, rgba(14,14,16,.3) 80%, rgba(14,14,16,.05) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 35%); }
+  }
+  @media (max-width: 760px) {
+    .c-hero { min-height: 88vh; }
+    .c-hero::after { background: linear-gradient(0deg, var(--bg) 8%, rgba(14,14,16,.75) 50%, rgba(14,14,16,.15) 100%); }
+  }
 
+  .formatos { border-block: 1px solid var(--line); background: var(--bg-2); }
+  .formatos ul { list-style: none; margin-inline: auto; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .formatos li { padding: 2rem 1.6rem 2.2rem; display: grid; gap: .5rem; align-content: start; }
+  .formatos li + li { border-left: 1px solid var(--line); }
+  .formatos .ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--c); color: var(--c); margin-bottom: .6rem; }
+  .formatos .ic :global(.icon) { width: 22px; height: 22px; }
+  .formatos h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-style: italic; }
+  .formatos p { color: var(--muted); }
+  @media (max-width: 760px) { .formatos ul { grid-template-columns: 1fr; } .formatos li { padding: 1.5rem 0; grid-template-columns: 52px 1fr; column-gap: 1rem; } .formatos .ic { grid-row: span 2; margin: 0; } .formatos li + li { border-left: 0; border-top: 1px solid var(--line); } }
+
+  .link-more { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; text-decoration: none; }
   .reels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-  @media (max-width: 960px) { .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .reel { text-decoration: none; display: grid; gap: .6rem; align-content: start; }
-  .thumb { display: block; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--bg-3); }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-  .reel:hover img { transform: scale(1.05); }
-  .body { display: grid; gap: .35rem; }
-  .k { font: 700 .66rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); }
-  .t { font-family: var(--display); font-size: 1.2rem; line-height: 1.05; text-transform: uppercase; font-style: italic; }
-  .go { display: inline-flex; gap: .35rem; align-items: center; font-size: .8rem; font-weight: 600; color: var(--muted); }
-  .go :global(.icon) { width: 14px; height: 14px; }
+  @media (max-width: 960px) { .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; } }
 
-  .alt { background: var(--bg-2); border-block: 1px solid var(--line); }
-  .cards2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-  @media (max-width: 760px) { .cards2 { grid-template-columns: 1fr; } }
-  .box { padding: 1.8rem; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); display: grid; gap: .9rem; align-content: start; }
-  .box > :global(.icon) { width: 30px; height: 30px; color: var(--pink); }
-  .box h2 { font-size: clamp(2rem, 4vw, 2.8rem); font-style: italic; }
-  .box p { color: var(--muted); }
-  .link-more { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; text-decoration: none; justify-self: start; border-bottom: 2px solid var(--pink); padding-bottom: .2rem; }
-  .link-more :global(.icon) { width: 1.05rem; height: 1.05rem; }
+  .ig-band { position: relative; overflow: hidden; padding: clamp(4rem, 9vw, 6.5rem) 0; border-top: 1px solid var(--line); background: radial-gradient(60% 90% at 0% 100%, rgba(233,75,160,.3), transparent 65%), radial-gradient(50% 80% at 100% 0%, rgba(123,47,247,.28), transparent 65%); }
+  .band-in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .handle a { display: block; margin-top: .8rem; font-family: var(--display); font-style: italic; text-transform: uppercase; font-size: clamp(3.2rem, 9vw, 7rem); line-height: .86; text-decoration: none; background: linear-gradient(90deg, var(--yellow), var(--pink), var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tiles { display: grid; gap: .8rem; }
+  .tile { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: 16px; background: rgba(14,14,16,.6); backdrop-filter: blur(8px); text-decoration: none; transition: border-color .2s, transform .2s; }
+  .tile:hover { border-color: var(--pink); transform: translateX(4px); }
+  .tile .ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.06); color: var(--yellow); }
+  .tile .ic :global(.icon) { width: 20px; height: 20px; }
+  .tile strong { display: block; }
+  .tile small { color: var(--muted); font-size: .88rem; line-height: 1.35; display: block; }
+  @media (max-width: 760px) { .band-in { grid-template-columns: 1fr; } }
 </style>

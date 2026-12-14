@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
+import ReelCard from '../components/ReelCard.astro';
+import ComoComprar from '../components/ComoComprar.astro';
+import BuscasModelo from '../components/BuscasModelo.astro';
 import { productos } from '../data/productos';
 import { news } from '../data/news';
 import { waHref, contactChannel } from '../lib/contact';
@@ -51,16 +54,7 @@ const ticker = ['Envíos a toda Colombia', 'Más que una tienda, somos comunidad
     </div>
   </section>
 
-  <section class="how">
-    <div class="wrap">
-      <p class="eyebrow">Así compras</p>
-      <ol class="steps">
-        <li><span class="n">01</span><Icon name="search" /><h3>Elige el par</h3><p>Mira el catálogo o escríbenos la referencia que buscas.</p></li>
-        <li><span class="n">02</span><Icon name="message-circle" /><h3>Dinos tu talla</h3><p>Te confirmamos disponibilidad y precio por chat.</p></li>
-        <li><span class="n">03</span><Icon name="truck" /><h3>Te llega a casa</h3><p>Enviamos a toda Colombia desde Bogotá.</p></li>
-      </ol>
-    </div>
-  </section>
+  <ComoComprar />
 
   <section class="section news">
     <div class="wrap">
@@ -68,24 +62,11 @@ const ticker = ['Envíos a toda Colombia', 'Más que una tienda, somos comunidad
         <div><p class="eyebrow">En nuestro canal</p><h2>Cultura sneaker, sin filtro</h2></div>
         <a class="link-more" href="/comunidad/">Comunidad <Icon name="arrow" /></a>
       </div>
-      <div class="reels">
-        {news.map((n) => (
-          <a class="reel" href={n.url} target="_blank" rel="noopener">
-            <span class="thumb"><img src={n.foto} alt="" width="239" height="323" loading="lazy" /></span>
-            <span class="k">{n.kicker}</span><span class="t">{n.titulo}</span>
-          </a>
-        ))}
-      </div>
+      <div class="reels">{news.map((n, i) => <ReelCard n={n} i={i} />)}</div>
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="wrap cta-in">
-      <h2>¿Buscas un modelo que no está aquí?</h2>
-      <p class="lead">Escríbenos con la referencia y tu talla, y te contamos si lo conseguimos.</p>
-      <a class="btn btn-primary" href={waHref('Hola CULTO, estoy buscando este modelo: ')} target="_blank" rel="noopener"><Icon name={site.whatsapp ? 'whatsapp' : 'instagram'} /> Pedir un modelo</a>
-    </div>
-  </section>
+  <BuscasModelo />
 </Base>
 
 <style>
@@ -123,26 +104,9 @@ const ticker = ['Envíos a toda Colombia', 'Más que una tienda, somos comunidad
   .drops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
   @media (max-width: 960px) { .drops { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; } }
 
-  .how { border-block: 1px solid var(--line); background: var(--bg-2); padding: clamp(2.5rem, 6vw, 4rem) 0; }
-  .steps { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  .steps li { background: var(--bg-2); padding: 1.6rem 1.4rem; position: relative; }
-  .steps .n { position: absolute; right: 1.2rem; top: 1rem; font-family: var(--display); font-style: italic; font-size: 2.4rem; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.25); }
-  .steps :global(.icon) { width: 28px; height: 28px; color: var(--cyan); margin-bottom: 1rem; }
-  .steps h3 { font-size: 1.6rem; font-style: italic; margin-bottom: .4rem; }
-  .steps p { color: var(--muted); font-size: .98rem; }
   @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
 
   .reels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
   @media (max-width: 960px) { .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .reel { text-decoration: none; display: grid; gap: .45rem; align-content: start; }
-  .thumb { display: block; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--bg-3); margin-bottom: .35rem; }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-  .reel:hover img { transform: scale(1.05); }
-  .k { font: 700 .66rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); }
-  .t { font-family: var(--display); font-size: 1.2rem; line-height: 1.05; text-transform: uppercase; font-style: italic; }
 
-  .cta-band { padding: clamp(3.5rem, 9vw, 6rem) 0; border-top: 1px solid var(--line); background: radial-gradient(50% 90% at 50% 110%, rgba(233,75,160,.3), transparent 70%); }
-  .cta-in { text-align: center; display: grid; justify-items: center; }
-  .cta-band h2 { font-size: clamp(2.3rem, 6vw, 4.4rem); font-style: italic; max-width: 16ch; }
-  .cta-band .lead { margin: 1rem auto 1.8rem; }
 </style>

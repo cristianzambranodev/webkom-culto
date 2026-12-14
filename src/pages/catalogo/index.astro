@@ -1,46 +1,120 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import BuscasModelo from '../../components/BuscasModelo.astro';
+import Icon from '../../components/Icon.astro';
 import { productos, marcas } from '../../data/productos';
+import { contactChannel } from '../../lib/contact';
 import { site } from '../../site.config';
 const presentes = marcas.filter((m) => productos.some((p) => p.marca === m));
+const cuenta = (m: string) => productos.filter((p) => p.marca === m).length;
+const [primero, ...resto] = productos;
+const fan = productos.slice(0, 3);
+const confianza = [
+  { i: 'truck', t: 'Envíos a toda Colombia', d: `Despachamos desde ${site.city}.` },
+  { i: 'message-circle', t: 'Pedidos por chat', d: `Te atendemos por ${contactChannel}.` },
+  { i: 'ruler', t: 'Te ayudamos con la talla', d: 'Dinos cuánto calzas y lo revisamos contigo.' },
+];
 ---
-<Base title="Catálogo de sneakers | CULTO®" description="Catálogo de sneakers exclusivos de CULTO: Nike, Adidas, New Balance y más. Envíos a toda Colombia y pedidos por chat.">
-  <section class="page-hero">
-    <div class="wrap">
-      <p class="eyebrow">Catálogo</p>
-      <h1>Elige tu par</h1>
-      <p class="lead">Escoge el modelo, dinos tu talla y te confirmamos disponibilidad por chat.</p>
-      {site.preview && <p class="lead" style="margin-top:.8rem"><span class="ph">Provisional</span> Modelos tomados de las publicaciones de CULTO. Falta su catálogo completo con fotos, tallas y precios.</p>}
+<Base title="Catálogo de sneakers | CULTO®" description="Catálogo de sneakers de CULTO: Nike, Adidas, New Balance, Osiris y más. Envíos a toda Colombia y pedidos por chat.">
+  <section class="cat-hero">
+    <div class="wrap hero-in">
+      <div class="txt">
+        <p class="eyebrow">Catálogo · {productos.length} modelos</p>
+        <h1>Elige<br /><span>tu par</span></h1>
+        <p class="lead">Escoge el modelo, dinos tu talla y te confirmamos disponibilidad por chat.</p>
+        <ul class="brands">{presentes.map((m) => <li>{m}</li>)}</ul>
+      </div>
+      <div class="fan" aria-hidden="true">
+        {fan.map((p, i) => <figure style={`--i:${i};--c:${p.acento}`}><img src={p.foto} alt="" width="320" height="400" loading={i === 0 ? 'eager' : 'lazy'} /></figure>)}
+      </div>
     </div>
   </section>
-  <section class="section" style="padding-top:2.5rem">
-    <div class="wrap">
+
+  <div class="filterbar">
+    <div class="wrap fb-in">
       <div class="filters" role="group" aria-label="Filtrar por marca">
-        <button type="button" class="chip" aria-pressed="true" data-filter="todas">Todas</button>
-        {presentes.map((m) => <button type="button" class="chip" aria-pressed="false" data-filter={m}>{m}</button>)}
+        <button type="button" class="chip" aria-pressed="true" data-filter="todas">Todas <small>{productos.length}</small></button>
+        {presentes.map((m) => <button type="button" class="chip" aria-pressed="false" data-filter={m}>{m} <small>{cuenta(m)}</small></button>)}
       </div>
       <p class="count" aria-live="polite"><span data-count>{productos.length}</span> modelos</p>
-      <div class="grid-cards" id="grid">{productos.map((p) => <ProductCard p={p} />)}</div>
+    </div>
+  </div>
+
+  <section class="cat">
+    <div class="wrap">
+      <div class="grid" id="grid">
+        <ProductCard p={primero} eager grande />
+        {resto.map((p) => <ProductCard p={p} />)}
+      </div>
     </div>
   </section>
+
+  <section class="trust">
+    <ul class="wrap">
+      {confianza.map((c) => <li><span class="ic"><Icon name={c.i} /></span><span><strong>{c.t}</strong><small>{c.d}</small></span></li>)}
+    </ul>
+  </section>
+
+  <BuscasModelo />
 </Base>
 <script>
   const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
   const cards = document.querySelectorAll<HTMLElement>('#grid .card');
+  const grid = document.getElementById('grid');
   const count = document.querySelector('[data-count]');
   chips.forEach((chip) => chip.addEventListener('click', () => {
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
     const f = chip.dataset.filter;
     let n = 0;
     cards.forEach((card) => { const show = f === 'todas' || card.dataset.marca === f; card.hidden = !show; if (show) n++; });
+    grid?.classList.toggle('filtrado', f !== 'todas');
     if (count) count.textContent = String(n);
   }));
 </script>
 <style>
-  .filters { display: flex; gap: .5rem; flex-wrap: wrap; }
-  .chip { font: 600 .95rem var(--body); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .6rem 1.1rem; cursor: pointer; transition: all .2s; }
+  .cat-hero { position: relative; overflow: hidden; padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(3rem, 7vw, 4.5rem); background: radial-gradient(55% 90% at 85% 30%, rgba(123,47,247,.35), transparent 65%), radial-gradient(40% 80% at 0% 0%, rgba(233,75,160,.22), transparent 60%); }
+  .hero-in { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center; }
+  h1 { font-size: clamp(4rem, 13vw, 9.5rem); font-style: italic; line-height: .86; margin-top: .8rem; }
+  h1 span { color: transparent; -webkit-text-stroke: 2px var(--fg); }
+  .txt .lead { margin-top: 1.4rem; }
+  .brands { list-style: none; padding: 0; margin: 1.6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem .5rem; }
+  .brands li { font: 700 .72rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; padding: .55rem .75rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+  .fan { position: relative; height: clamp(300px, 38vw, 460px); }
+  .fan figure { position: absolute; margin: 0; width: 56%; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; border: 2px solid var(--c); box-shadow: 0 30px 60px -25px rgba(0,0,0,.9); left: calc(var(--i) * 22%); top: calc(var(--i) * 6%); transform: rotate(calc(-8deg + var(--i) * 8deg)); z-index: calc(3 - var(--i)); }
+  .fan figure:nth-child(1) { z-index: 3; transform: rotate(-6deg); }
+  .fan img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 760px) {
+    .hero-in { grid-template-columns: 1fr; }
+    .fan { height: 260px; margin-top: .5rem; }
+    .fan figure { width: 44%; left: calc(4% + var(--i) * 26%); }
+  }
+
+  .filterbar { position: sticky; top: 68px; z-index: 40; background: rgba(14,14,16,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-block: 1px solid var(--line); }
+  .fb-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 0; }
+  .filters { display: flex; gap: .45rem; overflow-x: auto; scrollbar-width: none; margin-inline: -.2rem; padding-inline: .2rem; }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip { flex: none; display: inline-flex; align-items: center; gap: .45rem; font: 600 .92rem var(--body); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; transition: all .2s; min-height: 44px; }
+  .chip small { font-size: .72rem; opacity: .7; }
   .chip:hover { color: var(--fg); border-color: var(--fg); }
   .chip[aria-pressed='true'] { background: var(--fg); color: #000; border-color: var(--fg); }
-  .count { color: var(--muted); font-size: .9rem; margin: 1.2rem 0 1.5rem; }
+  .count { flex: none; color: var(--muted); font-size: .85rem; }
+  @media (max-width: 600px) { .count { display: none; } }
+
+  .cat { padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(4rem, 9vw, 6rem); }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem 1.2rem; }
+  .grid > :global(.grande) { grid-column: span 2; grid-row: span 2; }
+  .grid.filtrado > :global(.grande) { grid-column: auto; grid-row: auto; }
+  @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid > :global(.grande) { grid-row: auto; } }
+  @media (max-width: 600px) { .grid { gap: 1.2rem .8rem; } }
+
+  .trust { border-block: 1px solid var(--line); background: var(--bg-2); }
+  .trust ul { list-style: none; margin-inline: auto; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .trust li { display: flex; gap: 1rem; align-items: center; padding: 1.6rem 1.2rem; }
+  .trust li + li { border-left: 1px solid var(--line); }
+  .ic { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 12px; background: rgba(233,75,160,.12); color: var(--pink); }
+  .ic :global(.icon) { width: 22px; height: 22px; }
+  .trust strong { display: block; font-size: 1rem; }
+  .trust small { color: var(--muted); font-size: .88rem; }
+  @media (max-width: 760px) { .trust ul { grid-template-columns: 1fr; } .trust li { padding: 1.1rem 0; } .trust li + li { border-left: 0; border-top: 1px solid var(--line); } }
 </style>

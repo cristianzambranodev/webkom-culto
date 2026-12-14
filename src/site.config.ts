@@ -5,7 +5,7 @@ export const site = {
   /** true mientras el sitio vive en el subdominio temporal: evita que Google lo indexe. */
   temporal: true,
   /** true muestra la franja de "vista previa" y las marcas de contenido provisional. */
-  preview: true,
+  preview: false,
   /** Número de WhatsApp en formato internacional sin "+" (ej. 573001234567). PENDIENTE: pedírselo a CULTO. */
   whatsapp: '',
   /** Canal que se usa mientras no haya número de WhatsApp. */

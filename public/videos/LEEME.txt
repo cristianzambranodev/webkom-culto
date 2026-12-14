@@ -1,0 +1,2 @@
+Pon aquí los videos de los reels con el código del reel como nombre, por ejemplo DfqRMteOvFC.mp4.
+El sitio los detecta solo y los reproduce en silencio y en bucle.

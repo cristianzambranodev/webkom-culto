@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import type { Reel } from '../data/news';
+interface Props { n: Reel; i?: number }
+const { n, i = 0 } = Astro.props;
+const tones = ['#E94BA0', '#2EC4E6', '#F5C518', '#7B2FF7'];
+---
+<a class="reel" href={n.url} target="_blank" rel="noopener" style={`--t:${tones[i % tones.length]}`} aria-label={`${n.titulo}, ver el reel en Instagram`}>
+  <span class="media">
+    {n.video
+      ? <video data-autoplay muted loop playsinline preload="none" poster={n.foto} width="270" height="480" aria-hidden="true"><source src={n.video} type="video/mp4" /></video>
+      : <img src={n.foto} alt="" width="239" height="323" loading="lazy" />}
+    <span class="shade"></span>
+    <span class="k">{n.kicker}</span>
+    <span class="ig"><Icon name="instagram" /></span>
+    {!n.video && <span class="play"><Icon name="play" /></span>}
+    <span class="cap"><span class="t">{n.titulo}</span><span class="go">Ver en Instagram <Icon name="arrow-up-right" /></span></span>
+  </span>
+</a>
+<style>
+  .reel { display: block; text-decoration: none; color: #fff; }
+  .media { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: var(--bg-3); border: 1px solid rgba(255,255,255,.1); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+  .reel:hover .media { transform: translateY(-4px); box-shadow: 0 24px 50px -24px var(--t); }
+  .media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, transparent 25%, transparent 50%, rgba(0,0,0,.85) 100%); }
+  .k { position: absolute; left: .7rem; top: .7rem; background: var(--t); color: #0b0b0c; font: 700 .64rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; padding: .4rem .55rem; border-radius: 4px; transform: skewX(-8deg); }
+  .ig { position: absolute; right: .7rem; top: .65rem; color: #fff; opacity: .9; }
+  .ig :global(.icon) { width: 18px; height: 18px; }
+  .play { position: absolute; left: 50%; top: 46%; translate: -50% -50%; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.18); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.4); }
+  .play :global(.icon) { width: 22px; height: 22px; fill: #fff; margin-left: 3px; }
+  .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: .9rem .85rem 1rem; display: grid; gap: .45rem; }
+  .t { font-family: var(--display); font-style: italic; text-transform: uppercase; font-size: clamp(1.05rem, 2vw, 1.35rem); line-height: 1.02; }
+  .go { display: inline-flex; align-items: center; gap: .3rem; font: 600 .74rem/1 var(--body); color: rgba(255,255,255,.8); }
+  .go :global(.icon) { width: 13px; height: 13px; }
+</style>

@@ -1,31 +1,54 @@
 ---
+import Icon from './Icon.astro';
 import type { Producto } from '../data/productos';
-interface Props { p: Producto; eager?: boolean; }
-const { p, eager = false } = Astro.props;
+interface Props { p: Producto; eager?: boolean; grande?: boolean }
+const { p, eager = false, grande = false } = Astro.props;
 ---
-<article class="card" data-marca={p.marca} style={`--c:${p.acento}`}>
+<article class:list={['card', { grande }]} data-marca={p.marca} style={`--c:${p.acento}`}>
   <a href={`/catalogo/${p.slug}/`} class="link">
     <div class="media">
       <img src={p.foto} alt={p.fotoAlt} width="480" height="600" loading={eager ? 'eager' : 'lazy'} decoding="async" />
       <span class="brand">{p.marca}</span>
-      {p.estado === 'agotado' && <span class="sold">Agotado</span>}
+      {p.estado === 'agotado' ? <span class="sold">Agotado</span> : <span class="live"><i></i>Disponible</span>}
+      {grande && <span class="shade"></span>}
     </div>
     <div class="body">
       <h3>{p.nombre}</h3>
-      <p class="price">{p.precio ?? 'Precio por chat'}</p>
+      <p class="frase">{p.frase}</p>
+      <p class="row"><span class="price">{p.precio ?? 'Precio por chat'}</span><span class="go" aria-hidden="true"><Icon name="arrow-up-right" /></span></p>
     </div>
   </a>
 </article>
 <style>
   .card { position: relative; }
-  .link { text-decoration: none; display: block; }
-  .media { position: relative; border-radius: 12px; overflow: hidden; background: var(--bg-3); aspect-ratio: 4 / 5; }
+  .link { text-decoration: none; display: block; height: 100%; }
+  .media { position: relative; border-radius: 14px; overflow: hidden; background: var(--bg-3); aspect-ratio: 4 / 5; border: 1px solid rgba(255,255,255,.06); }
   .media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-  .link:hover img { transform: scale(1.04); }
-  .brand { position: absolute; left: .7rem; top: .7rem; background: var(--c); color: #0b0b0c; font: 700 .7rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; padding: .45rem .6rem; border-radius: 4px; transform: skewX(-8deg); }
-  .sold { position: absolute; right: .7rem; top: .7rem; background: #0b0b0c; color: #fff; font: 700 .7rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; padding: .45rem .6rem; border-radius: 4px; }
-  .body { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .85rem .15rem 0; }
-  h3 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); font-style: italic; }
-  .price { color: var(--muted); font-size: .85rem; white-space: nowrap; }
-  @media (max-width: 600px) { .body { flex-direction: column; gap: .2rem; } h3 { font-size: 1.2rem; } }
+  .link:hover img { transform: scale(1.05); }
+  .brand { position: absolute; left: .7rem; top: .7rem; background: var(--c); color: #0b0b0c; font: 700 .68rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; padding: .45rem .6rem; border-radius: 4px; transform: skewX(-8deg); }
+  .sold, .live { position: absolute; right: .7rem; top: .7rem; display: inline-flex; align-items: center; gap: .35rem; background: rgba(11,11,12,.72); backdrop-filter: blur(6px); color: #fff; font: 600 .66rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; padding: .42rem .55rem; border-radius: 999px; }
+  .live i { width: 6px; height: 6px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 3px rgba(61,220,132,.25); }
+  .body { padding: .9rem .1rem 0; display: grid; gap: .3rem; }
+  h3 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); font-style: italic; }
+  .frase { color: var(--muted); font-size: .9rem; line-height: 1.35; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin-top: .35rem; }
+  .price { font-weight: 700; font-size: .85rem; color: var(--fg); }
+  .go { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); transition: background .2s, color .2s, border-color .2s; }
+  .go :global(.icon) { width: 16px; height: 16px; }
+  .link:hover .go { background: var(--c); border-color: var(--c); color: #0b0b0c; }
+  /* Tarjeta grande: foto a todo el alto con el texto encima */
+  .grande .media { aspect-ratio: auto; height: 100%; min-height: 420px; }
+  .grande .link { position: relative; }
+  .grande .shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.88)); }
+  .grande .body { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.4rem 1.4rem 1.3rem; }
+  .grande h3 { font-size: clamp(2rem, 4.5vw, 3.4rem); }
+  .grande .frase { color: rgba(255,255,255,.85); font-size: 1rem; }
+  .grande .go { background: #fff; color: #000; border-color: #fff; width: 42px; height: 42px; }
+  @media (max-width: 600px) {
+    .frase { display: none; }
+    .grande .frase { display: block; }
+    h3 { font-size: 1.15rem; }
+    .go { width: 30px; height: 30px; }
+    .grande .media { min-height: 0; aspect-ratio: 4 / 5; }
+  }
 </style>

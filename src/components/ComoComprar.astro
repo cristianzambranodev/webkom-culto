@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import { contactChannel } from '../lib/contact';
+const pasos = [
+  { i: 'search', t: 'Elige el par', d: 'Mira el catálogo o escríbenos la referencia que buscas.', c: 'var(--cyan)' },
+  { i: 'message-circle', t: 'Dinos tu talla', d: `Por ${contactChannel} te confirmamos disponibilidad y precio.`, c: 'var(--pink)' },
+  { i: 'truck', t: 'Te llega a casa', d: 'Enviamos a toda Colombia desde Bogotá.', c: 'var(--yellow)' },
+];
+interface Props { titulo?: string }
+const { titulo = 'Pedir es así de fácil' } = Astro.props;
+---
+<section class="how">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Así compras</p>
+      <h2>{titulo}</h2>
+    </div>
+    <ol class="steps">
+      {pasos.map((p, i) => (
+        <li style={`--c:${p.c}`}>
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="ico"><Icon name={p.i} /></span>
+          <h3>{p.t}</h3>
+          <p>{p.d}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .how { position: relative; padding: clamp(4rem, 9vw, 6.5rem) 0; background: var(--bg-2); border-block: 1px solid var(--line); overflow: hidden; }
+  .head { display: grid; gap: .6rem; margin-bottom: clamp(2rem, 5vw, 3.2rem); }
+  h2 { font-size: clamp(2.6rem, 7vw, 5rem); font-style: italic; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2.5vw, 2rem); position: relative; counter-reset: s; }
+  .steps::before { content: ''; position: absolute; left: 3%; right: 3%; top: 38px; height: 2px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.25) 0 10px, transparent 10px 18px); }
+  .steps li { position: relative; padding-top: 0; }
+  .ico { position: relative; z-index: 1; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--bg); border: 2px solid var(--c); color: var(--c); box-shadow: 0 0 0 8px var(--bg-2), 0 0 40px -6px var(--c); margin-bottom: 1.4rem; }
+  .ico :global(.icon) { width: 30px; height: 30px; }
+  .n { position: absolute; left: 92px; top: 4px; background: var(--bg-2); padding-inline: .4rem; font-family: var(--display); font-style: italic; font-size: clamp(3.6rem, 6vw, 4.6rem); line-height: .9; color: transparent; -webkit-text-stroke: 1.5px var(--c); opacity: .55; }
+  h3 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); font-style: italic; margin-bottom: .5rem; }
+  .steps p { color: var(--muted); max-width: 30ch; }
+  @media (max-width: 760px) {
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .steps::before { left: 37px; right: auto; top: 10px; bottom: 40px; width: 2px; height: auto; background: repeating-linear-gradient(180deg, rgba(255,255,255,.25) 0 10px, transparent 10px 18px); }
+    .steps li { display: grid; grid-template-columns: 76px 1fr; column-gap: 1.2rem; padding-bottom: 2rem; }
+    .ico { grid-row: 1 / span 3; margin: 0; }
+    .n { position: static; grid-column: 2; padding: 0; background: none; font-family: var(--body); font-style: normal; font-weight: 700; font-size: .72rem; letter-spacing: .16em; line-height: 1; color: var(--c); -webkit-text-stroke: 0; opacity: 1; margin-top: .55rem; }
+    .n::before { content: 'Paso '; }
+    h3 { grid-column: 2; margin: .35rem 0 .3rem; }
+    .steps p { grid-column: 2; }
+  }
+</style>

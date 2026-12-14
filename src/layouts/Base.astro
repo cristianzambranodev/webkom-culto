@@ -43,12 +43,22 @@ const baseLd = {
   </head>
   <body>
     <a class="skip" href="#main">Saltar al contenido</a>
-    {site.preview && (
-      <div class="preview-bar" role="note">Vista previa de Webkom · Fotos y textos tomados de @culto.sneakers. Falta confirmar precios, tallas y WhatsApp.</div>
-    )}
+    
     <Header />
     <main id="main"><slot /></main>
     <Footer />
     <FloatingContact />
-  </body>
+    <script>
+    // Videos cortos: se reproducen solos, en silencio, solo cuando están en pantalla.
+    const vids = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (vids.length && !quieto && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) { if (v.preload === 'none') { v.preload = 'auto'; v.load(); } v.play().catch(() => {}); } else v.pause();
+      }), { threshold: 0.35 });
+      vids.forEach((v) => io.observe(v));
+    }
+  </script>
+</body>
 </html>
