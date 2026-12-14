@@ -2,13 +2,15 @@
 // Logo real de CULTO, vectorizado de su foto de perfil de Instagram (dic 2026).
 // Cuando CULTO entregue su archivo vector original, reemplazar el path.
 interface Props { size?: string; }
-const { size = '2.1rem' } = Astro.props;
+const { size = '2.5rem' } = Astro.props;
 ---
 <span class="logo" style={`--h:${size}`}>
   <svg viewBox="138 150 2121 721" role="img" aria-label="CULTO"><path fill="currentColor" fill-rule="evenodd" d="M1409 162 L1391 152 L1283 153 L1264 160 L1030 408 L1011 437 L1030 445 L1308 446 L1329 440 L1412 354 L1408 346 L1363 323 L1323 313 L1305 321 L1291 339 L1264 361 L1241 368 L1233 362 L1230 350 L1290 292Z M1199 161 L1183 152 L1095 153 L1075 159 L893 350 L876 362 L849 367 L838 355 L839 349 L1020 167 L1015 155 L996 152 L888 154 L861 175 L673 377 L634 411 L623 437 L639 444 L911 446 L932 441 L981 398 L1024 347 L1040 335 L1199 166Z M1847 160 L1829 151 L1534 151 L1516 159 L1465 206 L1458 228 L1473 234 L1518 232 L1530 238 L1537 248 L1437 357 L1422 367 L1417 379 L1367 432 L1367 437 L1395 446 L1491 446 L1510 439 L1683 242 L1709 233 L1784 232 L1811 212 L1847 166Z M827 156 L810 151 L514 151 L470 160 L415 224 L433 249 L321 367 L295 400 L238 455 L246 475 L351 472 L361 479 L364 499 L323 557 L313 580 L219 724 L209 746 L179 785 L168 810 L152 830 L150 844 L139 850 L138 871 L143 871 L146 858 L165 846 L508 475 L647 334 L648 326 L637 319 L539 347 L512 359 L493 362 L486 358 L482 348 L551 247 L576 235 L757 232 L787 211 L831 167Z M2259 161 L2244 151 L1931 150 L1912 155 L1718 368 L1665 436 L1678 445 L1974 444 L2015 409 L2074 345 L2259 166Z M2049 248 L2045 270 L1975 340 L1953 356 L1887 358 L1869 351 L1874 329 L1947 258 L1968 245 L2035 242Z"/></svg><sup aria-hidden="true">®</sup>
 </span>
 <style>
-  .logo { display: inline-flex; align-items: flex-start; color: var(--fg); line-height: 0; }
-  svg { height: var(--h); width: auto; display: block; }
+  /* La caja del logo mide solo el alto de las letras (46 % del dibujo); el rayo cuelga por debajo.
+     Así el logo se centra por sus letras en el header y en la franja. */
+  .logo { display: inline-flex; align-items: flex-start; color: var(--fg); line-height: 0; height: calc(var(--h) * .46); overflow: visible; }
+  svg { height: var(--h); width: auto; display: block; flex: none; }
   sup { font: 600 calc(var(--h) * .28)/1 var(--body); margin-left: .15em; }
 </style>

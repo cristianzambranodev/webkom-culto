@@ -40,7 +40,7 @@ const ticker = ['Envíos a toda Colombia', 'Más que una tienda, somos comunidad
 
   <div class="ticker" aria-hidden="true">
     <div class="track">
-      {[...ticker, ...ticker, ...ticker].map((t) => <span>{t}<Logo size="1.05rem" /></span>)}
+      {[...ticker, ...ticker, ...ticker].map((t) => <span>{t}<Logo size="2.5rem" /></span>)}
     </div>
   </div>
 
@@ -95,7 +95,7 @@ const ticker = ['Envíos a toda Colombia', 'Más que una tienda, somos comunidad
   .ticker { background: var(--fg); color: #0b0b0c; overflow: hidden; padding: .8rem 0; }
   .track { display: flex; width: max-content; animation: scroll 45s linear infinite; }
   .track > span { display: inline-flex; gap: 1.6rem; align-items: center; padding-right: 1.6rem; font-family: var(--display); text-transform: uppercase; font-style: italic; font-size: 1.35rem; white-space: nowrap; }
-  .track :global(.logo) { color: #0b0b0c; }
+  .track :global(.logo) { color: #0b0b0c; margin-top: -.08em; }
   @keyframes scroll { to { transform: translateX(-33.333%); } }
 
   .link-more { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--pink); padding-bottom: .2rem; }
