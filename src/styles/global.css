@@ -53,3 +53,8 @@ p { margin: 0; }
 
 /* Iconos: tamaño por defecto seguro (cada sección lo ajusta) */
 .icon { width: 1.15em; height: 1.15em; flex: none; display: inline-block; vertical-align: -0.2em; }
+
+/* Reels de Instagram: carrusel horizontal con imán */
+.reels { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(290px, 82vw, 340px); gap: 1.1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; align-items: start; }
+.reels > * { scroll-snap-align: start; }
+@media (min-width: 1200px) { .reels { grid-auto-columns: calc((100% - 3 * 1.1rem) / 4); } }

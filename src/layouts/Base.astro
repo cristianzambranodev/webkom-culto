@@ -59,6 +59,12 @@ const baseLd = {
       }), { threshold: 0.35 });
       vids.forEach((v) => io.observe(v));
     }
+    // Reels de Instagram: el script oficial se carga solo cuando la sección está cerca.
+    const ig = document.querySelector('.instagram-media');
+    if (ig) {
+      const cargar = () => { if (document.getElementById('ig-embed')) return; const s = document.createElement('script'); s.id = 'ig-embed'; s.async = true; s.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(s); };
+      if ('IntersectionObserver' in window) { const o = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { cargar(); o.disconnect(); } }, { rootMargin: '600px' }); o.observe(ig); } else cargar();
+    }
   </script>
 </body>
 </html>
