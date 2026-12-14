@@ -12,7 +12,7 @@ const path = Astro.url.pathname;
 ---
 <header class="hdr">
   <div class="wrap bar">
-    <a href="/" class="brand" aria-label="CULTO, inicio"><Logo /></a>
+    <a href="/" class="brand" aria-label="CULTO, inicio"><Logo size="2.15rem" /></a>
     <nav aria-label="Principal">
       <ul id="menu" class="menu">
         {links.map((l) => <li><a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
@@ -34,7 +34,7 @@ const path = Astro.url.pathname;
 </script>
 <style>
   .hdr { position: sticky; top: 0; z-index: 50; background: rgba(14,14,16,.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-  .bar { display: flex; align-items: center; gap: 1.5rem; height: 68px; }
+  .bar { display: flex; align-items: center; gap: 1.5rem; height: 76px; }
   .brand { text-decoration: none; margin-right: auto; display: flex; align-items: center; height: 100%; }
   .menu { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }
   .menu a { text-decoration: none; font-weight: 600; font-size: .95rem; padding: .5rem .85rem; border-radius: 999px; color: var(--muted); transition: color .2s, background .2s; }
@@ -44,7 +44,7 @@ const path = Astro.url.pathname;
   @media (max-width: 760px) {
     .toggle { display: block; }
     .cta { display: none; }
-    nav { position: absolute; inset: 68px 0 auto 0; }
+    nav { position: absolute; inset: 76px 0 auto 0; }
     .menu { display: none; flex-direction: column; padding: 1rem 1.25rem 1.5rem; background: var(--bg); border-bottom: 1px solid var(--line); }
     .menu.open { display: flex; }
     .menu a { display: block; font-size: 1.4rem; font-family: var(--display); text-transform: uppercase; font-style: italic; padding: .6rem 0; background: none; }
