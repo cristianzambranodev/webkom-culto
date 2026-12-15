@@ -244,7 +244,10 @@ const confianza = [
   .fb-in { display: flex; align-items: center; gap: .6rem; padding-block: .7rem; }
   .buscar { flex: 1; min-width: 0; max-width: 340px; }
   input[type='search'], select { width: 100%; min-height: 44px; font: 500 .95rem var(--body); color: var(--fg); background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px; padding: .5rem 1rem; }
-  select { cursor: pointer; }
+  select { appearance: none; -webkit-appearance: none; color-scheme: dark; cursor: pointer; padding-right: 2.6rem; text-overflow: ellipsis; }
+  .orden { position: relative; flex: none; }
+  .orden::after { content: ''; position: absolute; right: 1.1rem; top: 50%; width: 7px; height: 7px; border-right: 2px solid var(--fg); border-bottom: 2px solid var(--fg); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+  select:hover { border-color: var(--fg); }
   input[type='search']:focus-visible, select:focus-visible { outline-offset: 2px; border-radius: 999px; }
   .chip { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; font: 600 .92rem var(--body); color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; min-height: 44px; }
   .chip small { font-size: .72rem; opacity: .65; }
@@ -256,7 +259,7 @@ const confianza = [
   .activos { display: flex; flex-wrap: wrap; gap: .4rem; padding-bottom: .7rem; }
   .activos[hidden] { display: none; }
   .activos :global(.quitar) { font: 600 .8rem var(--body); color: #0b0b0c; background: var(--fg); border: 0; border-radius: 999px; padding: .4rem .75rem; cursor: pointer; }
-  @media (max-width: 600px) { .count { display: none; } .fb-in { gap: .4rem; flex-wrap: wrap; } .buscar { flex-basis: 100%; max-width: none; } .orden { flex: 1; } .filterbar { top: 76px; } input[type='search'], select { padding-inline: .8rem; } .chip { padding-inline: .8rem; } }
+  @media (max-width: 600px) { .count { display: none; } .fb-in { gap: .4rem; flex-wrap: wrap; } .buscar { flex-basis: 100%; max-width: none; } .orden { flex: 1; } .filterbar { top: 76px; } input[type='search'] { padding-inline: .9rem; } .chip { padding-inline: .8rem; } }
 
   dialog { width: min(420px, 100%); max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding: 0; border: 0; border-left: 1px solid var(--line); background: var(--bg-2); color: var(--fg); }
   dialog[open] { display: flex; flex-direction: column; }
